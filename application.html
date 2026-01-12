@@ -1,0 +1,1186 @@
+<html>
+
+<head>
+    <title>Application Form</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: small;
+            background-color: white;
+            margin: 0;
+            padding: 10px;
+            line-height: 1.3;
+        }
+
+        input{
+            border-radius: 3px;
+            height: 25px;
+            font-size: 9px;
+        }
+
+        #pdfContent{
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: white;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .page-break-before {
+            page-break-before: always;
+            break-before: always;
+        }
+
+        .page-break-after {
+            page-break-after: always;
+            break-after: always;
+        }
+
+        .no-page-break {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        h3{
+            text-align: center;
+            padding-bottom: 5px;
+            text-decoration: underline;
+        }
+
+        h4, h5{
+            margin-top: 0;
+        }
+
+        #container-bank-details{
+            display: flex;
+        }
+
+        #container-office-use{
+            margin-top: 0;
+            padding: 10px;
+            border: 1px solid;
+            width: 75%;
+            
+        }
+
+        #container-office-use label{
+            display: inline-block;
+            width: 120px;
+        }
+
+        /* 2 cols */
+       
+        #container-single-row {
+            display: flex;
+            width: 100%;
+        }
+
+        #container-customer-details-col1{
+            width: 60%;
+        }
+
+        #container-customer-details-col2{
+            width: 40%;
+            height: fit-content;
+        }
+
+        #container-customer-details-col2 div{
+            margin-bottom: 5px;
+        }
+
+        #container-customer-details-col1 label{
+            display: inline-block;
+            width: 110px;
+        }
+
+        #container-customer-details-col1 input, textarea{
+            display: inline-block;
+            width: 73%;
+        }
+
+        #container-customer-details-col2 label{
+            display: inline-block;
+            width: 150px;
+        }
+
+        #container-customer-details-col2 input{
+            display: inline-block;
+            width: 50%;
+        }
+
+        #cus-details-row-1{
+            display: flex;
+            margin-bottom: 5px;
+        }
+
+        #title-div{
+            width: 30%;
+        }
+
+        #full-name-div{
+            width: 70%;
+        }
+
+        #full-name-div input{
+            width: 87%;
+        }
+
+        #container-dob-row{
+            display: flex;
+            margin-bottom: 5px;
+        }
+
+        #container-dob-row div{
+            display: flex;
+            width: 100%;
+            padding-right: 10px;
+        }
+
+        #email-tax-row{
+            display: flex;
+        }
+
+        #email-tax-row label{
+            display: inline-block;
+            width: 110px;
+        }
+
+        #email-div{
+            width: 85%;
+        }
+
+        #email-div input{
+            width: 68%;
+        }
+
+        #tax-div{
+            width: 95%;
+            margin-left: 10px;
+        }
+
+        #tax-div label{
+            width: 50%;
+        }
+
+        #tax-div input{
+            width: 48.5%;
+        }
+
+
+        /* product features */
+        #title-prod-features{
+            margin: 8px 0;
+            color: white;
+            background-color: gray;
+            padding: 5px;
+        }
+
+        #title-prod-features h4, #prod-feat-col h4{
+            margin: 0;
+        }
+
+        #prod-feat-col{
+            display: flex;
+            align-items: flex-start;
+            font-size: smaller;
+            width: 100%;
+        }
+
+        #prod-feat-col input{
+            margin-top: -5px;
+            margin-right: 5px;
+        }
+
+        #prod-feat-col-ii{
+            width: 100%;
+            font-size: smaller;
+        }
+
+        #prod-feat-col-ii h4{
+            margin: 0;   
+        }
+
+        #prod-feat-col-ii div{
+            display: flex;
+        }
+
+        #prod-feat-col-ii div input{
+            margin-top: 0;
+            margin-right: 5px;
+         }
+
+        #prod-feat-col-ii div label{
+            margin-top: 5px;
+        }
+
+        /* debit card */
+        #container-col-1-sec-2{
+            display: flex;
+            width: 150px;
+            flex-shrink: 0;
+        }
+        #debit-card-col{
+            display: flex;
+            align-items: flex-start;
+            font-size: smaller;
+            width: 100%;
+            margin-right: 10px;
+        }
+
+        #debit-card-col input{
+            margin-top: -5px;
+            margin-left: 5px;
+        }
+
+
+        #container-col-1-sec-2 p{
+            margin-top: 0;
+        }
+
+        #nameOnCard{
+            width: 72%;
+        }
+
+        #cash-withdrawl-col{
+            display: flex;
+            margin-top: 10px;
+            margin-bottom: 5px;
+            width: 100%;
+        }
+        
+        #cash-withdrawl-col-1{
+            font-size: 12px;
+            width: 100%;
+            display: flex;
+            grid-row-end: auto;
+        }
+
+        #withdrawalLimit-label{
+            width: 50%;
+            display: flex;
+        }
+
+        #cash-withdrawl-col-1 input{
+            width: 30px;
+            height: auto;
+            margin-top: -30px;
+            margin-right: 10px;
+        }
+
+        #cash-withdrawal-col-2{
+            width: 100%;
+        }
+
+        #cash-withdrawal-col-2-input{
+            margin-bottom: 5px;
+        }
+
+        #cash-withdrawal-col-3{
+            width: 20%;
+        }
+
+        #cash-withdrawal-col-3-row-2{
+            display: flex;
+        }
+
+        #cash-withdrawal-col-3-row-2 div{
+            margin-top: 0;
+        }
+
+        #cash-withdrawal-col-3-row-2 label{
+            margin-right: 10px;
+        }
+
+        #card-collection{
+            display: flex;
+            width: 100%;
+            font-size: 11.8px;
+        }
+
+        #card-collection div{
+            display: flex;
+            font-size: 11.8px;
+            margin-right: 5px;
+        }
+
+        #card-collection input{
+            width: 45%;
+            margin-left: 5px;
+            margin-right: 0;
+        }
+
+        #card-collection-col-2, #card-collection-col-3, #card-collection-col-4, #card-collection-col-5{
+            margin-top: -10px;
+        }
+
+        #card-collection-col-2 p{
+            margin-left: -10px;
+        }
+
+        #card-collection-col-3{
+            margin-left: 5px;
+        }
+
+        #card-collection-col-4 p{
+            margin-right: 5px;
+        }
+
+        #cardNoBranch-input{
+            margin:0 10px 0 5px;
+        }
+
+        #motherName-input {
+            width: 35%;
+        }
+        
+
+        /* sec 4 */
+        #sec-4-online-banking{
+            margin: 8px 0;
+            color: white;
+            background-color: gray;
+            padding: 5px;
+            display: flex;
+            
+        }
+
+        #title-online-banking{
+            display: inline-block;
+            width: 250px;
+        }
+        
+
+        #sec-4-online-banking input{
+            width: 20px;
+            height: auto;
+            margin-right: 10px;
+            margin-top: -3px;
+        }
+
+        #sec-4-online-banking label{
+            margin-right: 20px;
+            margin-top: 5px;
+        }
+
+        #sec-5-div-2{
+            display: flex;
+            margin: 10px 0 10px 0;
+        }
+
+        #sec-5-div-2 input, #checkbox-mobile{
+            width: 20px;
+            height: auto;
+            margin-left: 20px;
+        }
+        
+        #label-mobile{
+            margin: 5px 0 0 5px
+        }
+
+        #mobile-no{
+            margin-left: 300px;
+            margin-right: -5px;
+        }
+
+
+        #mobile-no input{
+            width: 115px;
+            height: 25px;
+        }
+
+        /* sec 7 */
+
+        #sec-7-linked{
+            margin: 8px 0 0;
+            color: white;
+            background-color: gray;
+            padding: 5px 5px 0 5px;
+        }
+
+        #title-online-banking{
+            width: 100%;
+        }
+
+        #primary-accounts{
+            background-color: rgb(223, 221, 221);
+            padding: 5px;
+        }
+
+        #primary-accounts-row{
+            display: flex;
+            margin-bottom: 5px;
+        }
+
+        #primary-accounts-sec{
+            display: flex;
+            width: 100%;
+        }
+
+        #type-1{
+            width: 160px;
+            margin-right: 5px;
+        }
+
+        #type-2{
+            width: 30px;
+            margin-right: 5px;
+        }
+
+        #signature-confirm-input{
+            margin: 0 10px;
+            height: 40px;
+        }
+
+        #confirmation{
+            display: flex;
+            width: 100%;
+        }
+
+        #passbook-received{
+            margin-left: 80px;
+            flex-shrink: 0;
+        }
+
+        /* sec 9 office use */
+        
+
+        #office-use-row-1{
+            display: flex;
+            width: 100%;
+        }
+
+        #office-use-title{
+            width: 100%;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: underline;
+            margin-top: -10px;
+        }
+
+        #kycDocs-div{
+            width: 100%;
+            margin-left: 180px;
+        }
+
+        #kycDocs-label{
+            margin-right: 10px;
+        }
+
+        #office-use-input{
+            display: flex;
+            
+        }
+
+        #office-use{
+            width: 100%;
+            border-radius: 0;
+        }
+
+        /* button */
+        #pdf-download-button{
+            background-color: rgb(3, 35, 117);
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 10px;
+            margin: 10px;
+            border: none;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div id="pdfContent">
+        <h3>Application To Open A Savings Account</h3>
+    <form>
+
+        <!-- bank details -->
+        <div id="container-bank-details">
+            <div id="container-manager">
+                <label for="manager">The Manager </br> Commercial Bank of Ceylon PLC</label> 
+            <input type="text" id="manager">
+
+            </div>
+
+            <div id="container-office-use">
+                <h5>For Office Use Only</h5>
+                <div id="office-use-row">
+                    <label for="date">Date: </label>
+                <input type="date" id="date">
+                </div>
+
+                <div id="office-use-row">
+                    <label for="accountNo">Account No: </label>
+                <input type="text" id="accountNo">
+                </div>
+
+                <div id="office-use-row">
+                    <label for="cifNo">CIF No: </label>
+                <input type="text" id="cifNo">
+                </div>
+
+                <div id="office-use-row">
+                    <label for="managerIntl">Manager's Intl:</label>
+                <input type="managerIntl">
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+        <p>Please open a
+            <input type="text" id="account1">
+            account in my name. I agree to comply with and to be bound by the rules
+            and regulations applicable for the conduct of such account. Account will be
+            operated myself.
+        </p>
+        </div>
+
+
+        <!-- customer details -->
+        <div id="cus-details-row-1">
+            <div class="form-group" id="title-div">
+                <label for="title-label">Title: </label>
+                <input type="text" id="title">
+            </div>
+
+                
+        <div class="form-group" id="full-name-div">
+            <label for="fullName">Full Name: </label>
+            <input type="text" id="fullName">
+            
+        </div>
+
+
+
+        </div>
+        <div id="container-single-row">
+        <div id="container-customer-details-col1">
+        
+         
+        
+
+        <div class="form-group">
+            <label for="address">Address: </label>
+        <textarea rows="6" id="address"></textarea>
+        
+        </div>
+
+        <div id="container-dob-row">
+        <div class="form-group-dob">
+            <label for="dob">Date of Birth: </label>
+            <input type="date" id="dob">
+            
+        </div>
+
+        <div class="form-group-nic">
+            <label for="nic">NIC/ Passport: </label>
+            <input type="text" id="nic">
+            
+        </div>
+        </div>
+
+        
+
+        
+
+        </div>
+
+        <div id="container-customer-details-col2">
+
+        
+
+        <div class="form-group">
+            <label for="homePhone">Phone (Home): </label>
+            <input type="text" id="homePhone">
+            
+        </div>
+
+        <div class="form-group">
+            <label for="mobilePhone">Phone (Mobile): </label>
+            <input type="text" id="mobilePhone">
+            
+        </div>
+
+        <div class="form-group">
+            <label for="officePhone">Phone (Office): </label>
+            <input type="text" id="officePhone">
+            
+        </div>
+
+        <div class="form-group">
+            <label for="profession">Profession: </label>
+            <input type="text" id="profession">
+            
+        </div>
+
+        
+        </div>
+
+        </div>
+
+        <div id="email-tax-row">
+        
+        <div class="form-group" id="email-div">
+            <label for="email">Email: </label>
+            <input type="email" id="email">
+            
+        </div>
+
+        
+        <div class="form-group" id="tax-div">
+            <label for="taxFileNo">I am/not an income tax payer: </label>
+            <input type="text" id="taxFileNo">
+            
+        </div>
+        </div>
+
+        
+
+
+    <!-- product features -->
+    <div id="sec-2-product-features" class="no-page-break">
+    <div id="title-prod-features">
+    <h4>Product Features</h4>
+    </div>
+
+    <div id="container-single-row">
+        <div id="prod-feat-col">
+            <input type="checkbox" id="statementSavings">
+            <label for="statementSavings">Statement Savings</label>
+        </div>
+
+        <div id="prod-feat-col">
+            <input type="checkbox" id="ePassbook">
+            <label for="ePassbook">e-Passbook</label>
+        </div>
+
+        <div id="prod-feat-col-ii">
+            <h4>Statement Frequency</h4>
+            <div>
+                <input type="checkbox" id="monthly">
+                <label for="monthly">Monthly</label>
+            </div>
+
+            <div>
+                <input type="checkbox" id="quarterly">
+                <label for="quarterly">Quarterly</label>
+            </div>
+        </div>
+
+        <!--  -->
+        <div id="prod-feat-col-ii">
+            <h4>Statement Type</h4>
+            <div>
+                <input type="checkbox" id="eStatements">
+                <label for="eStatements">e-Statements</label>
+            </div>
+
+            <div>
+                <input type="checkbox" id="printedStatements">
+                <label for="printedStatements">Printed Statements</label>
+            </div>
+        </div>
+        <!--  -->
+
+        <div id="prod-feat-col">
+            <input type="checkbox" id="passBookSavings">
+            <label for="passBookSavings">Pass Book Savings</label>
+        </div>
+
+        <div id="prod-feat-col">
+            <input type="checkbox" id="ePassbookCheckBox">
+            <label for="ePassbookCheckBox">e-Passbook</label>
+        </div>
+
+        </div>
+
+        
+    </div>
+
+    <!-- debit card -->
+     <div id="sec-3-debit-card" class="no-page-break">
+        <div id="title-prod-features">
+            <h4>Debit Card</h4>
+        </div>
+
+        <!-- row 1 -->
+        <div id="container-single-row">
+            <div id="container-col-1-sec-2">
+            <div id="debit-card-col">
+                <p>Card Type:</p>
+            </div>
+
+            <div id="debit-card-col">
+                <p>Instant Card: </p>
+            </div>
+            </div>
+
+            <div id="debit-card-col">
+                <input type="checkbox" id="visa">
+                <label for="visa">VISA</label>
+            </div>
+
+            <div id="debit-card-col">
+                <input type="checkbox" id="masterCard">
+                <label for="masterCard">MasterCard</label>
+            </div>
+
+            <div id="debit-card-col">
+                <input type="checkbox" id="anagi">
+                <label for="anagi">Anagi</label>
+            </div>
+
+            <div id="debit-card-col">
+                <input type="checkbox" id="remittance">
+                <label for="remittance">Remittance</label>
+            </div>
+
+            <div id="debit-card-col">
+                <input type="checkbox" id="flash">
+                <label for="flash">Flash</label>
+            </div>
+
+            <div id="debit-card-col">
+                <input type="checkbox" id="vibe">
+                <label for="vibe">VIBE</label>
+            </div>
+
+            <div id="debit-card-col">
+                <input type="checkbox" id="sme">
+                <label for="sme">SME</label>
+            </div>
+
+            <div id="debit-card-col">
+                <input type="checkbox" id="unionPay">
+                <label for="unionPay">UnionPay</label>
+            </div>
+        </div>
+
+        <!-- row 2 -->
+         <div id="container-single-row">
+            <div id="container-col-1-sec-2">
+            <div id="debit-card-col"></div>
+            <div id="debit-card-col">
+                <p>Personalized: </p>
+            </div>
+            </div>
+
+            <div id="debit-card-col">
+                <input type="checkbox" id="visa">
+                <label for="visa">VISA</label>
+            </div>
+
+            <div id="debit-card-col">
+                <input type="checkbox" id="masterCard">
+                <label for="masterCard">MasterCard</label>
+            </div>
+
+            <div id="debit-card-col">
+                <input type="checkbox" id="anagi">
+                <label for="anagi">Anagi</label>
+            </div>
+
+            <div id="debit-card-col">
+                <input type="checkbox" id="remittance">
+                <label for="remittance">Remittance</label>
+            </div>
+
+            <div id="debit-card-col">
+                <input type="checkbox" id="flash">
+                <label for="flash">Flash</label>
+            </div>
+
+            <div id="debit-card-col">
+                <input type="checkbox" id="vibe">
+                <label for="vibe">VIBE</label>
+            </div>
+
+            <div id="debit-card-col">
+                <input type="checkbox" id="platinum">
+                <label for="platinum">Platinum</label>
+            </div>
+
+            <div id="debit-card-col">
+                <input type="checkbox" id="udara">
+                <label for="udara">Udara</label>
+            </div>
+        </div>
+
+        <!-- row 3 -->
+        <div id="container-single-row">
+            <div id="container-col-1-sec-2">
+                <div id="debit-card-col"></div>
+                <div id="debit-card-coldebit-card-col"></div>
+            </div>
+
+            <div id="debit-card-col">
+                <input type="checkbox" id="unionPay">
+                <label for="unionPay">UnionPay</label>
+            </div>
+
+            <div id="debit-card-col">
+                <input type="checkbox" id="other">
+                <label for="other">Other (please specify)</label>
+                <input type="text">
+            </div>
+
+        </div>
+
+        <div id="container-single-row">
+            <label for="nameOnCard">Name to appear on the Card: </label>
+            <input type="text" id="nameOnCard">
+
+        </div>
+
+        <!-- cash withdrawal limit -->
+        <div id="container-single-row">
+            <div id="cash-withdrawl-col">
+                <div id="cash-withdrawl-col-1">
+                    <label for="withdrawalLimit" id="withdrawalLimit-label">Daily cash withdrawal limit & corresponding purchase limit</label>
+                    <input type="checkbox" id="withdrawalLimit">
+                    <div id="limit-number-div">
+                        <div><label for="limit-number" id="limit-number">Rs. 300,000 </br></label></div>
+                        <label for="limit-number" id="limit-number">Rs. 400,000</label>
+                    </div>
+                </div>
+            </div>
+            <div id="cash-withdrawl-col">
+                <div class="cash-withdrawal-col-2">
+                    <label>Rs. </label>
+                    <input type="text" id="cash-withdrawal-col-2-input"> </br>
+                    <label>Rs. </label>
+                    <input type="text" id="cash-withdrawal-col-2-input">
+                </div>
+            </div>
+
+            <div id="cash-withdrawl-col">
+                <div class="cash-withdrawal-col-3">
+                    <div>
+                        <label for="pin">Personal Identification No: </label>
+                    </div>
+                    <div id="cash-withdrawal-col-3-row-2">
+                        <div>
+                            <input type="checkbox" id="sms">
+                            <label for="sms" id="cash-withdrawal-col-3-row-2-label">Via SMS</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="post">
+                            <label for="post" id="cash-withdrawal-col-3-row-2-label">Via Post</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="card-collection">
+            <div id="card-collection-col-1">
+                <label for="collectedAt">Card will be collected at: </label>
+                <input type="text" id="collectedAt">
+            </div>
+
+            <div id="card-collection-col-2">
+                <p>I confirm safe recipt of</p>
+            </div>
+
+            <div id="card-collection-col-3">
+                <p>PIN mailer</p>
+            </div>
+
+            <div id="card-collection-col-4">
+                <p>___________  <br>Signature</p>
+                <p> ___________ <br>Date</p>
+            </div>
+
+            
+
+            <div id="card-collection-col-5">
+                <p>Card: </p>
+            </div>
+
+            <div id="card-collection-col-4">
+                <p>___________  <br>Signature</p>
+                <p> ___________ <br>Date</p>
+            </div>
+
+        </div>
+
+        <div id="container-single-row">
+            <label for="cardNoBranch" id="cardNoBranch">Card No (For branch use only):</label>
+            <input type="text" id="cardNoBranch-input">
+
+            <label for="motherName" id="motherName">Mother's Maiden Name:</label>
+            <input type="text" id="motherName-input">
+
+        </div>
+
+     </div>
+    <!-- sec 4 -->
+    <div id="sec-4-online-banking" class="no-page-break">
+        <div id="title-online-banking">
+            <h4>Online Banking/ Mobile App</h4>
+            
+        </div>
+        <input id="yes" type="checkbox">
+        <label for="yes">Yes</label>
+
+        <input id="no" type="checkbox">
+        <label for="no">No</label>
+        
+    </div>
+
+    <!-- sec 5 -->
+     <div id="mobile-banking">
+     <div id="sec-4-online-banking">
+        <div id="title-online-banking">
+            <h4>Mobile Banking</h4>
+            
+        </div>
+        <input id="yes" type="checkbox">
+        <label for="yes">Yes</label>
+
+        <input id="no" type="checkbox">
+        <label for="no">No</label>
+
+        
+        
+    </div>
+
+    <div id="sec-5-div-2">
+        <label for="mobile-banking-via">Mobile Banking via</label>
+        <input type="checkbox" id="checkbox-mobile">
+        <label for="sms-mobile" id="label-mobile">SMS</label>
+
+        <input type="checkbox" id="checkbox-mobile">
+        <label for="ussd-mobile" id="label-mobile">USSD</label>
+
+        <div id="mobile-no">
+            <label for="mobile-no">Mobile No: </label>
+            <input type="text" id="mobile-no">
+        </div>
+    </div>
+
+    </div>
+
+    <!-- sec 6 -->
+    <div id="sms-alerts">
+     <div id="sec-4-online-banking">
+        <div id="title-online-banking">
+            <h4>SMS Alerts</h4>
+            
+        </div>
+        <input id="yes" type="checkbox">
+        <label for="yes">Yes</label>
+
+        <input id="no" type="checkbox">
+        <label for="no">No</label>
+
+        
+        
+    </div>
+
+    
+        <input type="checkbox" id="checkbox-mobile">
+        <label for="all-transactions">All Transactions</label>
+
+
+    </div>
+
+    <!-- sec 7 -->
+    <div id="link-accounts">
+     <div id="sec-7-linked" class="no-page-break">
+        <div id="title-online-banking">
+            <h4>Accounts to be linked to sevices (e-Statement/ e-renewal notice/ debit card/ online banking/ mobile banking/ sms alerts)</h4>
+            
+        </div>
+
+        
+        
+    </div>
+
+    <div id="primary-accounts">
+        <label>(Primary Accounts for POS)</label>
+
+        
+        <div id="primary-accounts-all">
+            <!-- r1 -->
+            <div id="primary-accounts-row"> 
+                <!-- r1c1 -->
+                <div id="primary-accounts-sec">
+                    <input type="text" id="type-1">
+
+                    <input type="text" id="type-2" placeholder="ES/ER">
+                    <input type="text" id="type-2" placeholder="EPB">
+                    <input type="text" id="type-2" placeholder="DC">
+                    <input type="text" id="type-2" placeholder="OB">
+                    <input type="text" id="type-2" placeholder="MB">
+                    <input type="text" id="type-2" placeholder="SMS">
+
+
+                </div>
+
+                <!-- r1c2 -->
+                 <div id="primary-accounts-sec">
+                    <input type="text" id="type-1">
+
+                    <input type="text" id="type-2" placeholder="ES/ER">
+                    <input type="text" id="type-2" placeholder="EPB">
+                    <input type="text" id="type-2" placeholder="DC">
+                    <input type="text" id="type-2" placeholder="OB">
+                    <input type="text" id="type-2" placeholder="MB">
+                    <input type="text" id="type-2" placeholder="SMS">
+
+
+                </div>
+
+            </div>
+
+            <!-- r2 -->
+            <div id="primary-accounts-row"> 
+                <!-- r2c1 -->
+                <div id="primary-accounts-sec">
+                    <input type="text" id="type-1">
+
+                    <input type="text" id="type-2" placeholder="ES/ER">
+                    <input type="text" id="type-2" placeholder="EPB">
+                    <input type="text" id="type-2" placeholder="DC">
+                    <input type="text" id="type-2" placeholder="OB">
+                    <input type="text" id="type-2" placeholder="MB">
+                    <input type="text" id="type-2" placeholder="SMS">
+
+
+                </div>
+
+                <!-- r2c2 -->
+                 <div id="primary-accounts-sec">
+                    <input type="text" id="type-1">
+
+                    <input type="text" id="type-2" placeholder="ES/ER">
+                    <input type="text" id="type-2" placeholder="EPB">
+                    <input type="text" id="type-2" placeholder="DC">
+                    <input type="text" id="type-2" placeholder="OB">
+                    <input type="text" id="type-2" placeholder="MB">
+                    <input type="text" id="type-2" placeholder="SMS">
+
+
+                </div>
+
+            </div>
+
+
+        </div>
+        
+    </div>
+    
+
+
+    </div>
+
+    <hr>
+    <!-- sec 8 -->
+     <div id="sec-8-confirmation">
+        <p>I hereby confirm that the information given above is true & correct.
+            I further confirm that I have read & understood the terms and
+            conditions governing the issue of all services as detailed overlead.
+            I hereby agree to abide by them and subsequent amendments, variations or 
+            changes thereto which may at any time be made by the bank.
+        </p>
+
+        <div id="container-single-row">
+            <div id="confirmation">
+                <label for="signature-confirm" id="signature-confirm-label">Signature</label>
+                <input type="text" id="signature-confirm-input">
+            </div>
+
+            <div id="confirmation">
+                <label for="passbook-received" id="passbook-received">Pass Book Received</label>
+                <input type="text" id="signature-confirm-input">
+            </div>
+
+        </div>
+     </div>
+
+     <hr>
+     <!-- sec 9 -->
+    <div id="sec-9-office-use">
+        <div id="office-use-row-1">
+            <div id="office-use-title">
+                <p>For office use only</p>
+            </div>
+            <div id="kycDocs-div">
+                <label for="kycDocs" id="kycDocs-label">KYC docs obtained</label>
+                <input type="text" id="kycDocs-input">
+            </div>
+
+        </div>
+
+        <div id="office-use-input">
+            <input type="text" id="office-use" placeholder="Input by" disabled>
+            <input type="text" id="office-use" placeholder="Initial">
+            <input type="text" id="office-use" placeholder="EMP No.">
+            <input type="text" id="office-use" placeholder="Checked by" disabled>
+            <input type="text" id="office-use" placeholder="Initial">
+            <input type="text" id="office-use" placeholder="Emp No.">
+            <input type="text" id="office-use" placeholder="Scanned by" disabled>
+            <input type="text" id="office-use" placeholder="Initial">
+            <input type="text" id="office-use" placeholder="Emp No.">
+        </div>
+
+    </div>
+
+
+    
+    </form>
+
+    
+    </div>
+    <button type="button" onclick="downloadPdf()" class="downloadPdf" id="pdf-download-button">Download PDF</button>
+
+    <script>
+        function downloadPdf(){
+            const element = document.getElementById("pdfContent");
+
+            const options = {
+                margin: [0, 0, 0, 0],
+                filename: 'Application_Form.pdf',
+                image: {
+                    type: 'jpeg',
+                    quality: 0.98
+                },
+                html2canvas: {
+                    scale: 2,
+                    useCORS: true,
+                    letterRendering: true,
+                    logging: false,
+                    scrollY: 0,
+                    scrollX: 0
+                },
+                jsPDF: {
+                    unit: 'mm',
+                    format: 'a4',
+                    orientation: 'portrait'
+                },
+                pagebreak: { 
+                    mode: ['avoid-all', 'css'],
+                    before: '.page-break-before',
+                    after: '.page-break-after'
+                }
+
+                
+            };
+            html2pdf().set(options).from(element).save();
+
+
+        }
+    </script>
+</body>
+
+</html>
